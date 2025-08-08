@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>iFUISION - Automated Federal IT Investment Management</title>
+    <meta name="description" content="Integrated Federal Unified Information System for automated IT investment management, compliance monitoring, and workflow approvals." />
+    
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314b8a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 6h16v2a8 8 0 0 1-8 8 8 8 0 0 1-8-8V6z'/><path d='m6 8 2 6m8-6-2 6m-4-6v6'/></svg>" />
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="iFUISION - Automated Federal IT Investment Management" />
+    <meta property="og:description" content="Streamline compliance, track investments, and manage acquisitions with automated workflows." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="/" />
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="iFUISION - Automated Federal IT Investment Management" />
+    <meta name="twitter:description" content="Streamline compliance, track investments, and manage acquisitions with automated workflows." />
+    
+    <!-- Google Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Critical CSS for preventing FOUT -->
+    <style>
+      /* Critical loading styles */
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: linear-gradient(135deg, #f0fdfa 0%, #f0f9ff 50%, #f0fdf4 100%);
+        min-height: 100vh;
+      }
+      
+      /* Loading animation */
+      .loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #e5e7eb;
+        border-top: 4px solid #14b8a6;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 20px auto;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      .loading-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        color: #374151;
+      }
+      
+      .loading-text {
+        margin-top: 16px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #1f2937;
+      }
+      
+      .loading-subtitle {
+        margin-top: 8px;
+        font-size: 14px;
+        color: #6b7280;
+      }
+      
+      /* Hide loading once React loads */
+      #loading-fallback {
+        display: block;
+      }
+      
+      #loading-fallback.loaded {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loading Fallback -->
+    <div id="loading-fallback" class="loading-container">
+      <div style="display: flex; align-items: center; margin-bottom: 32px;">
+        <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #14b8a6 0%, #2563eb 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16v2a8 8 0 0 1-8 8 8 8 0 0 1-8-8V6z"/>
+            <path d="m6 8 2 6m8-6-2 6m-4-6v6"/>
+          </svg>
+        </div>
+        <div>
+          <h1 style="font-size: 32px; font-weight: 700; color: #1f2937; margin: 0;">iFUISION</h1>
+          <p style="font-size: 16px; color: #6b7280; margin: 4px 0 0 0;">Integrated Federal Unified Information System</p>
+        </div>
+      </div>
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading Automated Platform...</div>
+      <div class="loading-subtitle">Initializing automation services and compliance monitoring</div>
+    </div>
+    
+    <!-- React Root -->
+    <div id="root"></div>
+    
+    <!-- React App Script -->
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Script to hide loading fallback once React loads -->
+    <script>
+      // Hide loading fallback once React app mounts
+      const checkReactMount = () => {
+        const root = document.getElementById('root');
+        const loading = document.getElementById('loading-fallback');
+        
+        if (root && root.children.length > 0) {
+          loading.classList.add('loaded');
+        } else {
+          setTimeout(checkReactMount, 100);
+        }
+      };
+      
+      // Start checking after a short delay
+      setTimeout(checkReactMount, 500);
+      
+      // Fallback: hide loading after 5 seconds regardless
+      setTimeout(() => {
+        const loading = document.getElementById('loading-fallback');
+        if (loading) loading.classList.add('loaded');
+      }, 5000);
+    </script>
+    
+    <!-- Replit Development Banner (only in development) -->
+    <script type="text/javascript" src="https://replit.com/public/js/replit-dev-banner.js"></script>
+  </body>
+</html>
